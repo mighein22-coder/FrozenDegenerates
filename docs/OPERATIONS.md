@@ -177,14 +177,29 @@ URL is allowlisted in Supabase**, or Supabase refuses the redirect regardless of
 what the app does:
 
 Supabase → Authentication → **URL Configuration**
-- **Site URL**: the production origin, e.g. `https://icepick.example.com`
+- **Site URL**: the production origin, `https://frozendegenerates.netlify.app`
 - **Redirect URLs**: add
-  - `https://<your-domain>/auth/callback`
+  - `https://frozendegenerates.netlify.app/auth/callback`
   - `http://localhost:8888/auth/callback` (for `netlify dev`)
-  - `https://*--<your-site>.netlify.app/auth/callback` (deploy previews, optional)
+  - `https://*--frozendegenerates.netlify.app/auth/callback` (deploy previews, optional)
 
-Also confirm the "Confirm signup" and "Reset password" email templates point at
-`{{ .SiteURL }}/auth/callback`.
+**Renaming the Netlify site or adding a custom domain means updating both
+settings.** When the requested redirect is not on the list, Supabase does not
+report an error: it silently sends the user to the Site URL instead. If that is
+an old hostname, reset emails still arrive but the link opens Netlify's "Site
+not found" page (issue #56).
+
+To see where links go without sending an email, request a verify with a fake
+token and read the `Location` header. It should be the `redirect_to` address,
+not some other host:
+
+```
+curl -s -o /dev/null -w "%{redirect_url}" "https://<project-ref>.supabase.co/auth/v1/verify?token=fake&type=recovery&redirect_to=https://frozendegenerates.netlify.app/auth/callback"
+```
+
+Leave the link in the "Confirm signup" and "Reset password" email templates as
+`{{ .ConfirmationURL }}`, the default. It carries the token and the redirect.
+A bare `{{ .SiteURL }}/auth/callback` carries no token, so the link cannot work.
 
 The route handles both link shapes Supabase can send — implicit flow, where the
 token arrives in the URL fragment, and PKCE, where a `code` arrives in the query

@@ -10,6 +10,14 @@ Operational detail lives in `docs/OPERATIONS.md`.
 
 ## In progress
 
+- [ ] **Password reset links open "Site not found" (issue #56).** Supabase's
+      Site URL is still the site's old Netlify hostname and the current
+      `/auth/callback` is not on the redirect list, so every link falls back to
+      a dead host. A settings change, not a code change: see
+      `docs/OPERATIONS.md`, "`/auth/callback` — required Supabase setting".
+      Done when a real reset works on the live site. The locked-out member needs to request
+      a fresh link afterwards.
+
 - [ ] **Preseason scoring dry run (Saturday 2026-09-26).** Runs the full cycle
       against the production database a week before it counts, using the 14
       preseason games on 9/26. No code change needed — the schedule fetch and
