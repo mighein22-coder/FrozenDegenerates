@@ -10,15 +10,6 @@ Operational detail lives in `docs/OPERATIONS.md`.
 
 ## In progress
 
-- [ ] **Password reset links open "Site not found" (issue #56).** Supabase's
-      Site URL and redirect list still had the site's old Netlify hostname, so
-      every link fell back to a dead host. A settings change, not a code
-      change. Settings corrected 2026-12-29, and a fake-token check now lands
-      on the live `/auth/callback`; see `docs/OPERATIONS.md`,
-      "`/auth/callback` — required Supabase setting".
-      - [ ] Complete one real reset on the live site, then close the issue.
-      - [ ] The locked-out member requests a fresh link.
-
 - [ ] **Preseason scoring dry run (Saturday 2026-09-26).** Runs the full cycle
       against the production database a week before it counts, using the 14
       preseason games on 9/26. No code change needed — the schedule fetch and
@@ -101,6 +92,17 @@ Operational detail lives in `docs/OPERATIONS.md`.
       recorded as applied and verified.
 
 ## Done
+
+### Password reset opened "Site not found" (issue #56, 2026-12-29)
+
+A Supabase settings change, not a code change. The Site URL and redirect list
+still had the site's old Netlify hostname, so Supabase refused the live
+`/auth/callback` and fell back to a dead host. Both now use
+`frozendegenerates.netlify.app` and the old hostname is off the list. Confirmed
+with a real reset on the live site.
+
+`docs/OPERATIONS.md` now says to update both settings whenever the site is
+renamed, and how to check the redirect without sending an email.
 
 ### Game Picks screen (issue #54, 2026-11-06)
 
