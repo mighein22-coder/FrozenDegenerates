@@ -11,12 +11,13 @@ Operational detail lives in `docs/OPERATIONS.md`.
 ## In progress
 
 - [ ] **Password reset links open "Site not found" (issue #56).** Supabase's
-      Site URL is still the site's old Netlify hostname and the current
-      `/auth/callback` is not on the redirect list, so every link falls back to
-      a dead host. A settings change, not a code change: see
-      `docs/OPERATIONS.md`, "`/auth/callback` — required Supabase setting".
-      Done when a real reset works on the live site. The locked-out member needs to request
-      a fresh link afterwards.
+      Site URL and redirect list still had the site's old Netlify hostname, so
+      every link fell back to a dead host. A settings change, not a code
+      change. Settings corrected 2026-12-29, and a fake-token check now lands
+      on the live `/auth/callback`; see `docs/OPERATIONS.md`,
+      "`/auth/callback` — required Supabase setting".
+      - [ ] Complete one real reset on the live site, then close the issue.
+      - [ ] The locked-out member requests a fresh link.
 
 - [ ] **Preseason scoring dry run (Saturday 2026-09-26).** Runs the full cycle
       against the production database a week before it counts, using the 14
