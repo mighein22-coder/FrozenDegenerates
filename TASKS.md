@@ -93,6 +93,17 @@ Operational detail lives in `docs/OPERATIONS.md`.
 
 ## Done
 
+### Password reset opened "Site not found" (issue #56, 2026-12-29)
+
+A Supabase settings change, not a code change. The Site URL and redirect list
+still had the site's old Netlify hostname, so Supabase refused the live
+`/auth/callback` and fell back to a dead host. Both now use
+`frozendegenerates.netlify.app` and the old hostname is off the list. Confirmed
+with a real reset on the live site.
+
+`docs/OPERATIONS.md` now says to update both settings whenever the site is
+renamed, and how to check the redirect without sending an email.
+
 ### Game Picks screen (issue #54, 2026-11-06)
 
 Ported from DegenNFL #44. `/matrix/game/:gameId?week=` shows who took each side
